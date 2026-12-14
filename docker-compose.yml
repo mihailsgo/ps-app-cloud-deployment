@@ -63,7 +63,7 @@ services:
       - './dmss-archive-services:/confs'
     environment:
       - SPRING_CONFIG_LOCATION=/confs/
-    image: 'trustlynx/dmss-archive-services:24.3.0.3@sha256:1acdd68c7616676ab1fb679ee41eac89878786a51991d5eca15dad50b8e98b32'
+    image: 'trustlynx/dmss-archive-services:26.15.0.1@sha256:311fb9b2b4311f2bbaccd16ae2d61f2dfde8cdb0dbc69b310f032965b2d3d513'
     healthcheck:
       # This service's own request-auth filter returns 403 for
       # /actuator/health (confirmed: consistent 403, not a transient
@@ -92,7 +92,7 @@ services:
       - './dmss-container-and-signature-services:/confs'
     environment:
       - SPRING_CONFIG_LOCATION=/confs/
-    image: 'trustlynx/container-signature-service:24.3.0.36@sha256:255065306b6dc383bed95dcce3037ff9287020e57d0cae367a29b54de4e2fd08'
+    image: 'trustlynx/container-signature-service:26.32.1.0@sha256:8984e368f45a1715fcddc26f15c6425d9265fa24efc5ed37a51205ea120c88e9'
     extra_hosts:
       - "host.docker.internal:host-gateway"
     healthcheck:
@@ -143,7 +143,7 @@ services:
     profiles: ["local-eseal"]
     restart: unless-stopped
     logging: *default-logging
-    image: 'trustlynx/digital-stamping-service:24.0.3.1@sha256:aed47670e42b75f1b1354c9bc5a0397a862db522f1af12c80f404de872ba4eb1'
+    image: 'trustlynx/digital-stamping-service:26.12.1.0@sha256:17e6a2b1bb36584a248433d3345ea53d8bbf6cae4f94adc760579c6c934151db'
     environment:
       # ADDITIONAL_LOCATION (not LOCATION) so the in-jar baked YAML still loads;
       # ours layers on top and overrides only what we need to change.
@@ -173,7 +173,7 @@ services:
       - './docs:/docs'
     environment:
       - SPRING_CONFIG_LOCATION=/dmss-archive-services-fallback/application.yml
-    image: 'trustlynx/dmss-archive-services-fallback:24.1.7@sha256:46215e56227c1f85eb226c2183033a22ce4e57b0bf09ed5b88da1a70c8d34177'
+    image: 'trustlynx/dmss-archive-services-fallback:26.9.2@sha256:60584591aeaef17f55463d45a8292cd8ea78e9563f10f23c7b100e200a80cf09'
     healthcheck:
       test: ["CMD-SHELL", "curl -sf http://localhost:8095/actuator/health | grep -q '\"status\":\"UP\"'"]
       interval: 10s
